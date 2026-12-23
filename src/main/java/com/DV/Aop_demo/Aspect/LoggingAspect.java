@@ -18,9 +18,13 @@ public class LoggingAspect {
 
 
 
-    @AfterReturning("execution(String com.DV.Aop_demo.Service.StudentService.create())")
-    public void loggingAfter(){
-        System.out.println("after returning is called");
+    @AfterReturning(
+            value="execution(String com.DV.Aop_demo.Service.StudentService.create())",
+             returning="result")
+    public void loggingAfter(String result){
+        System.out.println("after returning is called and the result is" + result);
     }
+
+    // return collect the target result
 
 }
