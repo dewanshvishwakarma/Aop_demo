@@ -8,6 +8,8 @@ public class StudentService {
 
     public String create(){
         System.out.println("Student created");
-        return "Student created";
+
+        throw new RuntimeException("exception aa gai");
+    //        return "Student created";
     }
 }
