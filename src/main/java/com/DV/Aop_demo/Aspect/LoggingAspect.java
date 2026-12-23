@@ -1,10 +1,7 @@
 package com.DV.Aop_demo.Aspect;
 
 
-import org.aspectj.lang.annotation.AfterReturning;
-import org.aspectj.lang.annotation.AfterThrowing;
-import org.aspectj.lang.annotation.Aspect;
-import org.aspectj.lang.annotation.Before;
+import org.aspectj.lang.annotation.*;
 import org.springframework.stereotype.Component;
 
 @Component
@@ -22,7 +19,7 @@ public class LoggingAspect {
     @AfterReturning(
             value="execution(String com.DV.Aop_demo.Service.StudentService.create())",
              returning="result")
-    public void loggingAfter(String result){
+    public void loggingAfterReturning(String result){
         System.out.println("after returning is called and the result is" + result);
     }
 
@@ -36,5 +33,15 @@ public class LoggingAspect {
     public void loggingAfter(Exception ex){
         System.out.println("exception type " + ex.getClass().getName());
         System.out.println("the exception is " + ex.getMessage());
+    }
+
+
+
+
+
+    @After(
+            value="execution(String com.DV.Aop_demo.Service.StudentService.create())")
+    public void loggingAfter(String result){
+        System.out.println("after returning is called and the result is" + result);
     }
 }
